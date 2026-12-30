@@ -779,3 +779,159 @@ body.panel-open .navigation nav {
 .visit-link {
   font-size: clamp(17px, 1.4vw, 24px) !important;
 }
+
+@media (max-width: 650px) {
+  .introduction {
+    padding: 90px 6vw 0;
+  }
+
+  .introduction p {
+    font-size: 22px;
+    line-height: 1.15;
+  }
+
+  .intro-links {
+    margin-top: 14px;
+  }
+
+  #early-graph {
+    visibility: hidden;
+  }
+}
+@media (max-width: 650px) {
+  .introduction p {
+    font-size: 28px;
+    line-height: 1.12;
+  }
+
+  .intro-links {
+    font-size: 22px;
+  }
+
+  :root {
+    --nav-size: 15px;
+  }
+}
+
+.mobile-scroll {
+  display: none;
+}
+
+@media (max-width: 650px) {
+
+
+
+  .mobile-scroll {
+    position: absolute;
+    bottom: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    color: #f02a9b;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+
+    z-index: 9;
+  }
+
+  .mobile-scroll-arrow {
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 300;
+  }
+}
+@media (max-width: 650px) {
+
+  /* 왼쪽 상단 로고 */
+  .works-header .works-brand {
+    font-size: 21px;
+  }
+
+  /* 갤러리 좌우 여백 */
+  .works-gallery {
+    padding: 0 4vw 4vw;
+  }
+
+  /* 1열 레이아웃 */
+  .works-gallery .works-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    row-gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  /* 작품 가로 폭 통일 */
+  .works-gallery .work-tile {
+    grid-column: 1 / -1 !important;
+    width: 100%;
+    height: auto !important;
+    aspect-ratio: auto !important;
+  }
+
+  /* 이미지 원본 비율 유지 */
+  .works-gallery .work-tile img {
+    position: relative;
+    width: 100%;
+    height: auto !important;
+    object-fit: contain;
+    display: block;
+  }
+}
+@media (max-width: 650px) {
+
+  /* 01. Unnormal Love — 세로 확장 */
+  .works-gallery .work-tile.work-01 {
+    aspect-ratio: 1.25 !important;
+    overflow: hidden;
+  }
+
+  /* 02. Love is Fragile — 세로 길이 줄이기 */
+  .works-gallery .work-tile.work-02 {
+    aspect-ratio: 1 / 1 !important;
+    overflow: hidden;
+  }
+
+  .works-gallery .work-01 img,
+  .works-gallery .work-02 img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+@media (max-width: 650px) {
+  .works-gallery .work-tile.work-03 {
+    aspect-ratio: 4 / 5 !important;
+    overflow: hidden;
+  }
+
+  .works-gallery .work-03 img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+@media (max-width: 650px) {
+  .works-gallery .work-03 {
+    order: 2;
+  }
+
+  .works-gallery .work-04 {
+    order: 1;
+  }
+}
+@media (max-width: 650px) {
+  #close-info {
+    font-size: 13px !important;
+  }
+}

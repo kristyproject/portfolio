@@ -581,6 +581,31 @@ img {
     width: 86vw;
   }
 }
+@media (max-width: 650px) {
+  .project-nav .project-brand {
+    font-size: 21px !important;
+  }
+}
+@media (max-width: 650px) {
+  .project-info {
+    grid-template-columns: 36% minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .project-info p {
+    padding-right: 0;
+  }
+
+  .project-description {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 650px) {
+  .project-nav,
+  .project-nav .nav-right a {
+    font-size: 15px !important;
+  }
+}
 </style>
 </head>
 

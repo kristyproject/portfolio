@@ -41,8 +41,9 @@ const HOVER_NODE_SIZE = 60;
 const MAX_MOVEMENT = 40;
 const INFLUENCE_RADIUS = 150;
 
-const graphX = [0.09, 0.21, 0.32, 0.50, 0.68, 0.86];
-const graphShape = [0.31, 0.48, 0.73, 0.46, 0.84, 0.36];
+const graphX = [0.09, 0.25, 0.37, 0.57, 0.71, 0.92];
+const graphShape = [0.51, 0.41, 0.73, 0.46, 0.84, 0.36];
+const mobileGraphShape = [0.52, 0.68, 0.30, 0.86, 0.19, 0.58];
 const graphPhases = [0, 0.6, 1.2, 2.4, 3.6, 4.8];
 
 let nodes = [];
@@ -131,7 +132,9 @@ function createNodes() {
 
   for (let i = 0; i < NODE_COUNT; i++) {
     const x = graphX[i] * safeWidth;
-    const baseY = graphShape[i] * safeHeight;
+    const baseY = window.innerWidth <= 650
+  ? safeHeight * (0.40 + mobileGraphShape[i] * 0.50)
+  : graphShape[i] * safeHeight;
 
     nodes.push({
       x: x,
@@ -429,10 +432,9 @@ function drawNodes() {
 
     const isHovered = i === hoveredNode;
 
-    const size = isHovered
-      ? HOVER_NODE_SIZE
-      : BASE_NODE_SIZE;
-
+    const size = window.innerWidth <= 650
+  ? (isHovered ? 32 : 28)
+  : (isHovered ? HOVER_NODE_SIZE : BASE_NODE_SIZE);
     push();
 
     if (isHovered) {
