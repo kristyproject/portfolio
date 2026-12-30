@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Love is fragile — Kristy Seok</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --pink: #f02a9b;
+  --lime: #d8f02a;
+  --black: #080808;
+  --page-margin: clamp(18px, 3.2vw, 52px);
+  --grid-gap: clamp(12px, 2.4vw, 36px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--black);
+  font-family: 'Inter', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.page-padding {
+  padding-inline: var(--page-margin);
+}
+
+/* HERO */
+
+.top-hero {
+  background: var(--black);
+  color: #fff;
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* NAVIGATION & LOGO */
+
+.project-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 27px var(--page-margin);
+  font-size: clamp(13px, 1.1vw, 19px);
+  letter-spacing: -.025em;
+  font-weight: 400;
+  line-height: normal;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 3;
+}
+
+.project-nav a {
+  transition: color .2s ease;
+}
+
+.project-nav a:hover {
+  color: var(--pink);
+}
+
+.project-nav .project-brand {
+  color: var(--pink);
+  font-style: italic;
+}
+
+.project-nav .project-brand:hover {
+  color: #fff;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.6vw, 46px);
+}
+
+.hero-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px var(--page-margin) 65px;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.hero-image img {
+  width: auto;
+  max-width: 75%;
+  height: 100%;
+  max-height: 730px;
+  object-fit: contain;
+  object-position: center;
+  flex-shrink: 1;
+}
+
+/* SCROLL ARROW */
+
+.scroll-arrow {
+  position: absolute;
+  bottom: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 10;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pink);
+  transform: translateX(-50%);
+  cursor: pointer;
+  transition: color .2s ease, opacity .25s ease, visibility .25s ease;
+}
+
+.scroll-arrow svg {
+  width: 24px;
+  height: 30px;
+  animation: arrow-float 1.8s ease-in-out infinite;
+}
+
+.scroll-arrow:hover {
+  color: #fff;
+}
+
+.scroll-arrow.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes arrow-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* PROJECT INTRO */
+
+.project-intro {
+  padding-top: clamp(45px, 5.85vw, 125px);
+}
+
+.project-mark {
+  display: block;
+  width: clamp(35px, 2.85vw, 60px);
+  height: auto;
+  margin-bottom: clamp(30px, 2.8vw, 60px);
+}
+
+.project-title {
+  margin: 0;
+  font-size: clamp(65px, 7.5vw, 155px);
+  font-weight: 500;
+  letter-spacing: -.09em;
+  line-height: .96;
+}
+
+.project-title span {
+  display: block;
+}
+
+.project-info {
+  display: grid;
+  grid-template-columns: 34% 25.6% 1fr;
+  align-items: start;
+  margin-top: clamp(44px, 5.15vw, 110px);
+  font-size: clamp(14px, 1.10vw, 22px);
+  line-height: 1.65;
+  letter-spacing: -.025em;
+}
+
+.project-info p {
+  margin: 0;
+  padding-right: clamp(10px, 2vw, 35px);
+}
+
+.project-category {
+  color: var(--pink);
+}
+
+.project-description a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* SECOND IMAGE */
+
+.hero-second {
+  margin-top: clamp(35px, 4.8vw, 100px);
+}
+
+.hero-second img {
+  width: 100%;
+  max-height: 75vw;
+  height: auto;
+  object-fit: contain;
+  background: var(--black);
+}
+
+/* DESIGN PROCESS */
+
+.process {
+  margin-top: clamp(50px, 6vw, 100px);
+}
+
+.process h2 {
+  margin: 0 0 clamp(16px, 2vw, 32px);
+  font-size: clamp(25px, 3.4vw, 58px);
+  font-weight: 500;
+  letter-spacing: -.065em;
+  line-height: 1.1;
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .70fr) minmax(0, .67fr) minmax(0, .98fr);
+  gap: clamp(3px, .7vw, 12px);
+  align-items: start;
+}
+
+.process-grid img {
+  width: 100%;
+  height: auto;
+}
+
+.process p {
+  max-width: 470px;
+  margin: 18px 0 0;
+  font-size: clamp(13px, 1.1vw, 17px);
+  line-height: 1.6;
+}
+
+/* POSTCARDS */
+
+.postcards {
+  width: 76%;
+  max-width: 1100px;
+  margin: clamp(60px, 8vw, 140px) auto 0;
+}
+
+.postcards h2 {
+  margin: 0 0 clamp(18px, 2vw, 35px);
+  font-size: clamp(25px, 3.4vw, 58px);
+  font-weight: 500;
+  letter-spacing: -.065em;
+  line-height: 1.1;
+}
+
+.postcard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 46px) clamp(10px, 1.5vw, 25px);
+}
+
+.postcard-grid figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.postcard-image {
+  aspect-ratio: 105 / 150;
+  background: #f0f0f0;
+}
+
+.postcard-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.postcard-grid figcaption {
+  font-size: clamp(11px, .92vw, 14px);
+  line-height: 1.55;
+  margin-top: 12px;
+  max-width: 100%;
+  color: #080808;
+}
+
+/* SEE MORE PROJECTS */
+
+.more {
+  margin-top: clamp(75px, 9vw, 150px);
+  padding-bottom: 65px;
+}
+
+.more-heading {
+  text-align: center;
+  font-size: clamp(13px, 1.15vw, 18px);
+  font-weight: 500;
+  margin: 0 0 38px;
+}
+
+.project-map {
+  position: relative;
+  height: clamp(230px, 26vw, 380px);
+  overflow: hidden;
+}
+
+.project-map svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.route {
+  fill: none;
+  stroke: var(--pink);
+  stroke-width: 2;
+  stroke-dasharray: 1 11;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-stop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(25px, 3vw, 46px);
+  height: clamp(25px, 3vw, 46px);
+}
+
+.map-stop img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: filter .25s ease;
+}
+
+.fallback-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #ff743d;
+  border: 5px solid var(--lime);
+  outline: 2px solid var(--pink);
+  display: none;
+}
+
+.map-label {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--lime);
+  padding: 3px 5px;
+  white-space: nowrap;
+  text-align: center;
+  font-size: clamp(8px, .8vw, 13px);
+}
+
+.map-stop:hover .map-label,
+.map-stop:focus-visible .map-label {
+  background: var(--pink);
+  color: #fff;
+}
+
+.current-label {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: clamp(10px, 1vw, 16px);
+}
+
+/* CURRENT PROJECT PINK GLOW */
+
+.map-stop[aria-current="page"] img,
+.map-stop:hover img,
+.map-stop:focus-visible img {
+  filter:
+    drop-shadow(0 0 5px rgba(240, 42, 155, .9))
+    drop-shadow(0 0 12px rgba(240, 42, 155, .6));
+}
+
+.map-stop[aria-current="page"] .fallback-circle,
+.map-stop:hover .fallback-circle,
+.map-stop:focus-visible .fallback-circle {
+  box-shadow:
+    0 0 5px rgba(240, 42, 155, .9),
+    0 0 12px rgba(240, 42, 155, .6);
+}
+
+/* PROJECT POSITIONS */
+
+.stop-1 {
+  left: 9%;
+  top: 42%;
+}
+
+.stop-2 {
+  left: 25%;
+  top: 66%;
+}
+
+.stop-3 {
+  left: 42%;
+  top: 83%;
+}
+
+.stop-4 {
+  left: 58%;
+  top: 43%;
+}
+
+.stop-5 {
+  left: 74%;
+  top: 73%;
+}
+
+.stop-6 {
+  left: 91%;
+  top: 25%;
+}
+
+/* RESPONSIVE */
+
+@media (max-height: 700px) {
+  .hero-image {
+    padding-top: 8px;
+    padding-bottom: 60px;
+  }
+
+  .scroll-arrow {
+    bottom: 16px;
+  }
+}
+
+@media (max-height: 450px) {
+  .project-nav {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .hero-image {
+    padding-top: 0;
+    padding-bottom: 44px;
+  }
+
+  .scroll-arrow {
+    bottom: 4px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .scroll-arrow svg {
+    width: 18px;
+    height: 23px;
+  }
+}
+
+@media (max-width: 700px) {
+  .project-nav {
+    padding-block: 18px;
+  }
+
+  .hero-image {
+    padding-bottom: 60px;
+  }
+
+  .hero-image img {
+    max-width: 83%;
+    max-height: 100%;
+  }
+
+  .scroll-arrow svg {
+    width: 19px;
+    height: 24px;
+  }
+
+  .project-title {
+    font-size: clamp(52px, 11vw, 85px);
+  }
+
+  .project-info {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 12px;
+    font-size: 13px;
+  }
+
+  .project-description {
+    grid-column: 1 / -1;
+  }
+
+  .hero-second img {
+    max-height: none;
+  }
+
+  .process-grid {
+    gap: 4px;
+  }
+
+  .postcards {
+    width: 86%;
+  }
+
+  .postcard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .postcard-grid figcaption {
+    font-size: 11px;
+  }
+
+  .map-label {
+    white-space: normal;
+    width: max-content;
+    max-width: 66px;
+  }
+}
+
+@media (max-width: 450px) {
+  .project-nav {
+    font-size: 12px;
+  }
+
+  .project-info {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-arrow svg {
+    animation: none;
+  }
+}
+.postcards {
+  width: 100%;
+  max-width: none;
+  padding-inline: var(--page-margin);
+}
+
+.postcard-grid {
+  width: min(76vw, 1100px);
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+@media (max-width: 700px) {
+  .postcards {
+    width: 100%;
+  }
+
+  .postcard-grid {
+    width: 86vw;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="top-hero">
+
+  <header class="project-nav">
+
+    <a class="project-brand" href="../index.html">
+      Kristy Seok
+    </a>
+
+    <nav class="nav-right" aria-label="Main navigation">
+      <a href="../index.html#works">Works</a>
+      <a href="../index.html#info">Info</a>
+    </nav>
+
+  </header>
+
+  <div class="hero-image">
+    <img
+      src="../011.gif"
+      alt="Love is fragile postcards, stickers and keyrings"
+      fetchpriority="high"
+    >
+  </div>
+
+  <a
+    href="#project-intro"
+    class="scroll-arrow"
+    aria-label="Scroll down"
+  >
+    <svg
+      width="26"
+      height="32"
+      viewBox="0 0 26 32"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M13 3V28M4 19L13 28L22 19"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </a>
+
+</section>
+
+<main>
+
+  <!-- INTRO -->
+
+  <section class="project-intro page-padding" id="project-intro">
+
+    <img class="project-mark" src="../circle.png" alt="">
+
+    <h1 class="project-title">
+      <span>Love is</span>
+      <span>fragile</span>
+    </h1>
+
+    <div class="project-info">
+
+      <p class="project-category">
+        Postcards &amp; Stickers
+      </p>
+
+      <p>
+        2026, printed postcards &amp; stickers,<br>
+        105 × 150 mm, various sizes
+      </p>
+
+      <p class="project-description">
+        As a continuation of
+        <a href="unnormal-love.html"><i>Unnormal Love</i></a>,
+        I translated quotes from my book into a series of
+        postcards and stickers exploring the fragility of love.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- SECOND IMAGE -->
+
+  <section class="hero-second page-padding">
+
+    <img
+      src="../012.png"
+      alt="Love is fragile printed objects"
+      loading="lazy"
+      onerror="this.onerror=null;this.src='../011-cover.png'"
+    >
+
+  </section>
+
+  <!-- PROCESS -->
+
+  <section class="process page-padding">
+
+    <h2>Design Process</h2>
+
+    <div class="process-grid">
+
+      <img
+        src="../013.png"
+        alt="Initial sketches exploring visual metaphors of love"
+        loading="lazy"
+      >
+
+      <img
+        src="../014.png"
+        alt="Further sketches inspired by signage and safety symbols"
+        loading="lazy"
+      >
+
+      <img
+        src="../015.png"
+        alt="Digital design development of postcards and stickers"
+        loading="lazy"
+      >
+
+    </div>
+
+    <p>
+      Inspired by signage systems, I developed familiar warning signs into a visual language for the emotions in my book.
+    </p>
+
+  </section>
+
+  <!-- POSTCARDS -->
+
+  <section class="postcards" aria-label="Postcard and sticker designs">
+
+    <h2>Postcards &amp; Stickers</h2>
+
+    <div class="postcard-grid">
+
+      <figure>
+        <div class="postcard-image">
+          <img
+            src="../016.png"
+            alt="No Breath Holding Underneath Love"
+            loading="lazy"
+            onerror="this.style.visibility='hidden'"
+          >
+        </div>
+
+        <figcaption>
+          A reminder that unlearning familiar attachment patterns takes time.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="postcard-image">
+          <img
+            src="../017.png"
+            alt="Fragile heart stickers"
+            loading="lazy"
+            onerror="this.style.visibility='hidden'"
+          >
+        </div>
+
+        <figcaption>
+          A fragile heart reflects the pain of repeating familiar relationship patterns.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="postcard-image">
+          <img
+            src="../018.png"
+            alt="Fasten Your Love Seat Belt"
+            loading="lazy"
+            onerror="this.style.visibility='hidden'"
+          >
+        </div>
+
+        <figcaption>
+          A seat belt for love expresses the desire for emotional safety.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="postcard-image">
+          <img
+            src="../019.png"
+            alt="Love Directory postcard"
+            loading="lazy"
+            onerror="this.style.visibility='hidden'"
+          >
+        </div>
+
+        <figcaption>
+          A directory traces my journey toward becoming the center of my own life.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="postcard-image">
+          <img
+            src="../0110.png"
+            alt="Status Update Princess postcard"
+            loading="lazy"
+            onerror="this.style.visibility='hidden'"
+          >
+        </div>
+
+        <figcaption>
+          A playful reminder to nurture the relationship I have with myself.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <div class="postcard-image">
+          <img
+            src="../0111.png"
+            alt="Reverse side of the postcard"
+            loading="lazy"
+            onerror="this.style.visibility='hidden'"
+          >
+        </div>
+
+        <figcaption>
+          The reverse of the postcard retains the visual identity of the book.
+        </figcaption>
+      </figure>
+
+    </div>
+
+  </section>
+
+  <!-- SEE MORE PROJECTS -->
+
+  <section class="more">
+
+    <h2 class="more-heading">SEE MORE PROJECTS</h2>
+
+    <div class="project-map" aria-label="Explore other selected projects">
+
+      <svg
+        viewBox="0 0 1000 300"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <polyline
+          class="route"
+          points="0,90 90,126 250,198 420,249 580,129 740,219 910,75 1000,45"
+        />
+      </svg>
+
+      <!-- PROJECT 1 -->
+
+      <a class="map-stop stop-1" href="unnormal-love.html" >
+        <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="fallback-circle"></span>
+        
+        <span class="map-label">Unnormal Love</span>
+      </a>
+
+      <a class="map-stop stop-2" href="love-is-fragile.html" aria-current="page">
+        <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="fallback-circle"></span>
+        <span class="current-label">CURRENT!</span>
+        <span class="map-label">Love is fragile</span>
+      </a>
+
+      <a class="map-stop stop-3" href="love-repair-lab.html">
+        <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="fallback-circle"></span>
+        <span class="map-label">Love Repair Lab</span>
+      </a>
+
+      <a class="map-stop stop-4" href="meet-and-grow.html">
+        <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="fallback-circle"></span>
+        <span class="map-label">Meet & Grow 2024</span>
+      </a>
+
+      <a class="map-stop stop-5" href="co-existence.html">
+        <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="fallback-circle"></span>
+        <span class="map-label">Co-existence (Human & AI)</span>
+      </a>
+
+      <a class="map-stop stop-6" href="left-out.html">
+        <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="fallback-circle"></span>
+        <span class="map-label">LEFT (OUT)</span>
+      </a>
+
+
+    </div>
+
+  </section>
+
+</main>
+
+<!-- SCROLL ARROW SCRIPT -->
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const arrow = document.querySelector(".scroll-arrow");
+
+  if (arrow) {
+
+    function updateArrow() {
+
+      const shouldHide = window.scrollY > 50;
+
+      arrow.classList.toggle("is-hidden", shouldHide);
+
+      if (shouldHide) {
+        arrow.setAttribute("tabindex", "-1");
+      } else {
+        arrow.removeAttribute("tabindex");
+      }
+
+    }
+
+    window.addEventListener("scroll", updateArrow, {
+      passive: true
+    });
+
+    window.addEventListener("resize", updateArrow);
+
+    updateArrow();
+
+  }
+
+});
+</script>
+
+<!-- CUSTOM PINK CURSOR -->
+
+<script src="../cursor.js"></script>
+
+</body>
+</html>

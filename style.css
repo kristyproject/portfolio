@@ -1,0 +1,781 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,300;1,14..32,400;1,14..32,500;1,14..32,600&family=Space+Grotesk:wght@300..700&family=Syne+Mono&display=swap');
+
+:root {
+  --pink: #f02a9b;
+  --orange: #ff743d;
+  --lime: #d8f02a;
+  --black: #080808;
+  --white: #ffffff;
+
+  --dot-size: 4px;
+  --dot-spacing: 12px;
+
+  --nav-size: clamp(13px, 1.1vw, 19px);
+  --nav-side: clamp(18px, 3.2vw, 52px);
+  --nav-top: 27px;
+  --nav-gap: clamp(18px, 2.6vw, 46px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: auto;
+}
+
+html {
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: auto;
+  scroll-snap-type: none;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--black);
+  background: var(--white);
+}
+
+body.panel-open,
+html:has(body.panel-open) {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ========================================
+   SHARED NAVIGATION
+======================================== */
+
+.navigation,
+.works-header {
+  width: 100%;
+  padding: var(--nav-top) var(--nav-side);
+
+  display: flex;
+  align-items: center;
+
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: var(--nav-size);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: normal;
+}
+
+.navigation {
+  position: absolute;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  justify-content: flex-end;
+}
+
+.works-header {
+  position: relative;
+  z-index: 2;
+  justify-content: space-between;
+}
+
+.navigation nav,
+.works-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--nav-gap);
+  margin: 0;
+  padding: 0;
+}
+
+.navigation a,
+.works-header a {
+  font: inherit;
+  letter-spacing: inherit;
+  transition: color 0.2s ease;
+}
+
+.navigation a:hover,
+.works-header a:hover {
+  color: var(--pink);
+}
+
+.works-header .works-brand {
+  color: var(--pink);
+  font-style: italic;
+}
+
+.works-header .works-brand:hover {
+  color: var(--black);
+}
+
+body.panel-open .navigation nav {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ========================================
+   HOME HERO
+======================================== */
+
+.hero {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 500px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+/* ========================================
+   INTRODUCTION
+======================================== */
+
+.introduction {
+  position: relative;
+  z-index: 4;
+
+  padding-top: 150px;
+  padding-left: 50px;
+
+  max-width: 950px;
+  width: 100%;
+
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.introduction p {
+  width: 100%;
+  max-width: 950px;
+  margin: 0;
+
+  font-size: clamp(32px, 5.1vw, 60px);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+
+  overflow-wrap: break-word;
+}
+
+.intro-main {
+  position: relative;
+}
+
+.introduction .intro-secondary {
+  margin-top: 1.05em;
+}
+
+/* Designer name */
+
+.designer-name {
+  font-family: 'Inter', sans-serif;
+  font-style: italic;
+  font-weight: 500;
+
+  color: var(--pink);
+
+  margin-left: 0.18em;
+  margin-right: 0.08em;
+
+  transition: color 0.2s ease;
+
+  pointer-events: auto;
+  cursor: default;
+  position: relative;
+}
+
+.designer-name:hover {
+  color: var(--black);
+}
+
+/* Inspiration keywords */
+
+#inspiration-keywords {
+  opacity: 1;
+  transition: opacity 250ms ease;
+}
+
+#inspiration-keywords.is-hidden {
+  opacity: 0;
+}
+
+#inspiration-keywords.is-typing {
+  font-family: 'Great Vibes', cursive;
+  font-style: normal;
+  font-weight: 400;
+
+  font-size: clamp(57px, 5.6vw, 66px);
+
+  color: var(--pink);
+  letter-spacing: 0;
+}
+
+/* Email and Instagram */
+
+.intro-links {
+  position: relative;
+  margin-top: 5px;
+
+  z-index: 35;
+  pointer-events: auto;
+
+  font-weight: 500;
+  font-size: clamp(32px, 5.1vw, 40px);
+}
+
+.intro-links a {
+  display: inline-block;
+  position: relative;
+  pointer-events: auto;
+
+  color: #111111;
+
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.intro-links a:hover {
+  color: var(--pink);
+}
+
+/* ========================================
+   P5.JS CANVAS
+======================================== */
+
+#canvas-container {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+#canvas-container canvas {
+  display: block;
+  pointer-events: none;
+}
+
+#early-graph {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Node hover label */
+
+#node-label {
+  position: absolute;
+  z-index: 7;
+
+  display: none;
+  padding: 8px 12px;
+
+  background: var(--lime);
+  color: var(--black);
+
+  font-family: 'Inter', sans-serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 18px;
+
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ========================================
+   INFO PANEL
+======================================== */
+
+.info-panel {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+
+  background-color: var(--black);
+  z-index: 110;
+
+  padding: 0;
+  box-sizing: border-box;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  pointer-events: auto;
+
+  display: none;
+}
+
+.info-panel.is-open {
+  display: block;
+}
+
+.panel-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+
+  padding: 100px 50px 80px 50px;
+
+  box-sizing: border-box;
+  position: relative;
+
+  font-size: clamp(14px, 1.6vw, 20px);
+}
+
+/* Close buttons */
+
+.close-info,
+.close-works {
+  position: fixed;
+
+  top: 40px;
+  right: 50px;
+
+  background: none;
+  border: none;
+
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+
+  cursor: pointer;
+  color: #ffffff;
+
+  z-index: 120;
+  transition: opacity 0.2s;
+}
+
+.close-info:hover,
+.close-works:hover {
+  opacity: 0.5;
+}
+
+/* Info introduction */
+
+.info-header-quote p {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 1.3em;
+  line-height: 1.5;
+
+  color: #ffffff;
+
+  margin-bottom: 15px;
+  max-width: 900px;
+}
+
+/* Four-column grid */
+
+.info-grid-4col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.2fr;
+
+  gap: 35px;
+  padding-top: 15px;
+
+  position: relative;
+  align-items: start;
+}
+
+.info-category {
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  color: #000;
+  background-color: var(--lime);
+
+  display: inline-block;
+
+  padding: 2px 6px;
+  margin-bottom: 14px;
+}
+
+.info-row {
+  display: flex;
+  gap: 12px;
+
+  margin-bottom: 14px;
+
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.info-date {
+  font-family: monospace;
+  font-size: 0.7rem;
+
+  color: #aaaaaa;
+  min-width: 105px;
+}
+
+.info-desc {
+  font-weight: 400;
+  color: #ffffff;
+}
+
+/* Skills */
+
+.skill-row {
+  display: flex;
+  gap: 10px;
+
+  font-size: 0.85rem;
+  color: #ffffff;
+  line-height: 1.4;
+}
+
+.skill-type {
+  font-family: monospace;
+  font-size: 0.7rem;
+
+  color: #aaaaaa;
+  min-width: 45px;
+}
+
+/* Profile */
+
+.info-image-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-image-column {
+  position: relative;
+
+  width: 100%;
+  max-width: 400px;
+  height: 430px;
+
+  background: #151515;
+  overflow: visible;
+}
+
+.profile-photo {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  display: block;
+}
+
+/* Floating circles */
+
+.random-floating-circle {
+  position: absolute;
+  object-fit: contain;
+
+  pointer-events: none;
+  z-index: 5;
+
+  filter: drop-shadow(
+    0 4px 8px rgba(0,0,0,0.5)
+  );
+}
+
+/* Contact */
+
+.info-contact-footer {
+  margin-top: 10px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.info-contact-footer p {
+  margin: 0;
+
+  font-size: 0.85rem;
+  color: #ffffff;
+
+  font-family: monospace;
+  line-height: 1.4;
+}
+
+/* ========================================
+   WORKS — CONTINUOUS SCROLL
+======================================== */
+
+#works-panel {
+  position: relative;
+  inset: auto;
+
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+
+  display: block;
+  overflow: visible;
+
+  background: var(--white);
+  color: var(--black);
+
+  font-family: 'Inter', sans-serif;
+
+  z-index: 8;
+}
+
+/* ========================================
+   WORKS GALLERY
+======================================== */
+
+.works-gallery {
+  padding: 0 50px 3.2vw;
+}
+
+.works-row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+
+  column-gap: 16px;
+  row-gap: 16px;
+
+  margin-bottom: 16px;
+  align-items: start;
+}
+
+/* ========================================
+   PROJECT TILES
+======================================== */
+
+.work-tile {
+  display: block;
+  min-width: 0;
+
+  position: relative;
+  overflow: hidden;
+
+  background: #dcdcdc;
+  border: none;
+
+  outline-offset: 4px;
+  cursor: pointer;
+}
+
+/* Pink dotted border */
+
+.work-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+  z-index: 3;
+
+  background-image:
+    radial-gradient(
+      circle,
+      var(--pink) 2px,
+      transparent 2.1px
+    ),
+    radial-gradient(
+      circle,
+      var(--pink) 2px,
+      transparent 2.1px
+    ),
+    radial-gradient(
+      circle,
+      var(--pink) 2px,
+      transparent 2.1px
+    ),
+    radial-gradient(
+      circle,
+      var(--pink) 2px,
+      transparent 2.1px
+    );
+
+  background-size:
+    var(--dot-spacing) var(--dot-size),
+    var(--dot-spacing) var(--dot-size),
+    var(--dot-size) var(--dot-spacing),
+    var(--dot-size) var(--dot-spacing);
+
+  background-position:
+    left top,
+    left bottom,
+    left top,
+    right top;
+
+  background-repeat:
+    repeat-x,
+    repeat-x,
+    repeat-y,
+    repeat-y;
+}
+
+.work-tile img, 
+.work-tile video{
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: cover;
+
+  transition: transform 450ms cubic-bezier(.2,.8,.2,1);
+}
+
+.work-tile:hover img {
+  transform: scale(1.018);
+}
+
+.work-tile:focus-visible {
+  outline: 2px solid var(--pink);
+  outline-offset: 5px;
+}
+
+/* Missing image placeholders */
+
+.work-placeholder {
+  position: absolute;
+  inset: 0;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  color: #888888;
+  font-size: 15px;
+  background: #dddddd;
+}
+
+.work-tile.image-missing .work-placeholder {
+  display: flex;
+}
+
+.work-tile.image-missing img {
+  display: none;
+}
+
+/* ========================================
+   ASYMMETRIC DESKTOP COMPOSITION
+======================================== */
+
+.work-01 {
+  grid-column: span 8;
+  aspect-ratio: 1.52;
+}
+
+.work-02 {
+  grid-column: span 4;
+  aspect-ratio: .91;
+}
+
+.work-03 {
+  grid-column: span 4;
+  aspect-ratio: .73;
+}
+
+.work-04 {
+  grid-column: span 8;
+  aspect-ratio: 1.48;
+}
+
+.work-05 {
+  grid-column: span 10;
+  aspect-ratio: 1.48;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 700px) {
+  :root {
+    --nav-top: 18px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+
+  .introduction {
+    padding: 100px 6vw 60px;
+  }
+
+  .introduction p {
+    font-size: 1.5em;
+    line-height: 1.1;
+  }
+
+  .info-grid-4col {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .panel-container {
+    padding: 84px 6vw 55px;
+  }
+
+  .works-gallery {
+    padding: 0 5vw 4vw;
+  }
+
+  .works-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 10px;
+    row-gap: 10px;
+
+    margin-bottom: 10px;
+  }
+
+  .work-01,
+  .work-02,
+  .work-03,
+  .work-04 {
+    grid-column: span 1;
+    aspect-ratio: 0.9;
+  }
+
+  .work-05 {
+    grid-column: 1 / -1;
+    aspect-ratio: 1.6;
+  }
+}
+
+@media (max-width: 450px) {
+  :root {
+    --nav-size: 12px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  #inspiration-keywords {
+    transition-duration: 0.01ms;
+  }
+
+  .work-tile img {
+    transition: none;
+  }
+}
+
+.visit-link {
+  font-size: clamp(17px, 1.4vw, 24px) !important;
+}

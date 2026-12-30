@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LEFT (OUT) — Kristy Seok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #f02a9b;
+      --lime: #d8f02a;
+      --black: #080808;
+      --page-margin: clamp(18px, 3.2vw, 52px);
+      --grid-gap: clamp(12px, 2.4vw, 36px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--black);
+      font-family: 'Inter', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .page-padding { padding-inline: var(--page-margin); }
+
+    /* HERO */
+
+    .top-hero {
+      background: var(--black);
+      color: #fff;
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .project-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 27px var(--page-margin);
+      font-size: clamp(13px, 1.1vw, 19px);
+      letter-spacing: -.025em;
+      font-weight: 400;
+      line-height: normal;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 3;
+    }
+
+    .project-nav a { transition: color .2s ease; }
+    .project-nav a:hover { color: var(--pink); }
+    .project-nav .project-brand { color: var(--pink); font-style: italic; }
+    .project-nav .project-brand:hover { color: #fff; }
+    .nav-right { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 46px); }
+
+    .hero-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 2vw 50px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.hero-image video {
+  display: block;
+  width: 70%;
+  height: 70%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+    .scroll-arrow {
+      position: absolute;
+
+      bottom: 24px;
+      bottom: max(24px, env(safe-area-inset-bottom));
+
+      left: 50%;
+      z-index: 10;
+
+      width: 44px;
+      height: 44px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      color: var(--pink);
+      transform: translateX(-50%);
+
+      cursor: pointer;
+
+      transition:
+        color 0.2s ease,
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+    }
+
+    .scroll-arrow svg {
+      width: 24px;
+      height: 30px;
+
+      animation: arrow-float 1.8s ease-in-out infinite;
+    }
+
+    .scroll-arrow:hover {
+      color: #ffffff;
+    }
+
+    .scroll-arrow.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes arrow-float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(6px);
+      }
+    }
+
+    /* INTRO — same three-column structure as Unnormal Love */
+
+    .project-intro {
+      padding-top: clamp(45px, 5.85vw, 125px);
+    }
+
+    .project-mark {
+      display: block;
+      width: clamp(35px, 2.85vw, 60px);
+      height: auto;
+      margin-bottom: clamp(30px, 2.8vw, 60px);
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: clamp(65px, 7.5vw, 155px);
+      font-weight: 500;
+      letter-spacing: -.09em;
+      line-height: .96;
+    }
+
+    .project-title span { display: block; }
+
+    .project-info {
+      display: grid;
+      grid-template-columns: 34% 25.6% 1fr;
+      align-items: start;
+      margin-top: clamp(44px, 5.15vw, 110px);
+      font-size: clamp(14px, 1.10vw, 22px);
+      line-height: 1.65;
+      letter-spacing: -.025em;
+    }
+
+    .project-info p {
+      margin: 0;
+      padding-right: clamp(10px, 2vw, 35px);
+    }
+
+    .project-category { color: var(--pink); }
+
+    .project-description a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .main-visual {
+      margin-top: clamp(45px, 5vw, 100px);
+    }
+
+    .main-visual img {
+      width: 100%;
+      height: auto;
+    }
+
+    /* EDITORIAL SECTIONS */
+
+    .editorial-row {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gap);
+      margin-top: clamp(75px, 8vw, 150px);
+      align-items: start;
+    }
+
+    .editorial-copy {
+      min-width: 0;
+    }
+
+    .editorial-copy h2 {
+      margin: 0;
+      font-size: clamp(30px, 3.4vw, 60px);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: 1.05;
+    }
+
+    .editorial-copy p {
+      max-width: 460px;
+      margin: 24px 0 0;
+      font-size: clamp(14px, 1.1vw, 18px);
+      line-height: 1.65;
+      letter-spacing: -.025em;
+    }
+
+    /* MORE PROJECTS */
+
+    .more {
+      margin-top: clamp(75px, 9vw, 150px);
+      padding-bottom: 65px;
+    }
+
+    .more-heading {
+      text-align: center;
+      font-size: clamp(13px, 1.15vw, 18px);
+      font-weight: 500;
+      margin: 0 0 38px;
+    }
+
+    .project-map {
+      position: relative;
+      height: clamp(230px, 26vw, 380px);
+      overflow: hidden;
+    }
+
+    .project-map svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .route {
+      fill: none;
+      stroke: var(--pink);
+      stroke-width: 2;
+      stroke-dasharray: 1 11;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .map-stop {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: clamp(25px, 3vw, 46px);
+      height: clamp(25px, 3vw, 46px);
+    }
+
+    .map-stop img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .fallback-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #ff743d;
+      border: 5px solid var(--lime);
+      outline: 2px solid var(--pink);
+      display: none;
+    }
+
+    .map-label {
+      position: absolute;
+      top: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--lime);
+      padding: 3px 5px;
+      white-space: nowrap;
+      text-align: center;
+      font-size: clamp(8px, .8vw, 13px);
+    }
+
+    .map-stop:hover .map-label,
+    .map-stop:focus-visible .map-label {
+      background: var(--pink);
+      color: #fff;
+    }
+
+    .current-label {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(10px, 1vw, 16px);
+    }
+
+    .map-stop img {
+      transition: filter 0.25s ease;
+    }
+
+    .map-stop[aria-current="page"] img,
+    .map-stop:hover img,
+    .map-stop:focus-visible img {
+      filter:
+        drop-shadow(0 0 5px rgba(240, 42, 155, 0.9))
+        drop-shadow(0 0 12px rgba(240, 42, 155, 0.6));
+    }
+
+    .map-stop[aria-current="page"] .fallback-circle,
+    .map-stop:hover .fallback-circle,
+    .map-stop:focus-visible .fallback-circle {
+      box-shadow: 0 0 5px rgba(240, 42, 155, 0.9),
+                  0 0 12px rgba(240, 42, 155, 0.6);
+    }
+
+    .stop-1 { left: 9%; top: 42%; }
+    .stop-2 { left: 25%; top: 66%; }
+    .stop-3 { left: 42%; top: 83%; }
+    .stop-4 { left: 58%; top: 43%; }
+    .stop-5 { left: 74%; top: 73%; }
+    .stop-6 { left: 91%; top: 25%; }
+
+    @media (max-height: 700px) {
+
+      .hero-image {
+        padding-top: 8px;
+        padding-bottom: 60px;
+      }
+
+      .scroll-arrow {
+        bottom: 16px;
+      }
+    }
+
+    @media (max-height: 450px) {
+
+      .project-nav {
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+
+      .hero-image {
+        padding-top: 0;
+        padding-bottom: 44px;
+      }
+
+      .scroll-arrow {
+        bottom: 4px;
+        width: 36px;
+        height: 36px;
+      }
+
+      .scroll-arrow svg {
+        width: 18px;
+        height: 23px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .project-nav { padding-block: 18px; }
+
+      .hero-image {
+        padding-bottom: 60px;
+      }
+
+      .hero-image video {
+        max-width: 83%;
+        max-height: 100%;
+      }
+
+      .scroll-arrow svg { width: 19px; height: 24px; }
+      .project-title { font-size: clamp(52px, 11vw, 85px); }
+      .project-info {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 12px;
+        font-size: 13px;
+      }
+      .project-description { grid-column: 1 / -1; }
+      .editorial-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 55px;
+      }
+
+      .key-elements .editorial-copy,
+      .key-elements-strip,
+      .event-visual,
+      .event-overview .editorial-copy {
+        grid-column: 1 / -1;
+      }
+
+      .editorial-copy h2 {
+        font-size: clamp(28px, 7vw, 42px);
+      }
+
+      .editorial-copy p {
+        font-size: 13px;
+        margin-top: 18px;
+      }
+
+      .key-elements-strip {
+        grid-template-columns: repeat(6, minmax(112px, 1fr));
+      }
+
+      .photos {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 40px;
+      }
+
+      .photo { aspect-ratio: 3 / 4; }
+      .map-label { white-space: normal; width: max-content; max-width: 66px; }
+    }
+
+    @media (max-width: 450px) {
+      .project-nav { font-size: 12px; }
+      .project-info { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scroll-arrow svg { animation: none; }
+    }
+  
+
+
+    /* LEFT (OUT) */
+    .visit-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: var(--pink);
+      font-size: clamp(17px, 1.4vw, 24px) !important;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .visit-link:hover { color: var(--black); }
+    .hero-image video { max-height: 100%; }
+    .left-copy { grid-column: 1 / span 4; }
+    .right-visual { grid-column: 5 / -1; min-width: 0; }
+    .left-visual { grid-column: 1 / span 8; min-width: 0; grid-row: 1; }
+    .right-copy { grid-column: 9 / -1; grid-row: 1; }
+    .center-copy { align-self: center; }
+    .project-figure { margin: 0; min-width: 0; }
+    .project-figure img { width: 100%; height: auto; }
+    figcaption { margin-top: 10px; font-size: clamp(12px, .95vw, 15px); line-height: 1.5; }
+    .asset-slot {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 18px;
+      background: #f2f2f2;
+      color: #777;
+      aspect-ratio: 3 / 2;
+      font-size: 13px;
+    }
+    .iteration-grid .project-figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  box-sizing: border-box;
+  background: #f3f3f3;
+  padding: 20px;
+}
+    .process-section { margin-top: clamp(75px, 8vw, 150px); }
+    .process-section .editorial-copy { margin-bottom: clamp(25px, 3vw, 55px); }
+    .process-section .editorial-copy p { max-width: 680px; }
+    .iteration-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--grid-gap);
+      margin-top: 28px;
+    }
+    .iteration-grid article { border-top: 1px solid #bdbdbd; padding-top: 13px; }
+    .iteration-grid h3 {
+  font-size: clamp(14px, 1.05vw, 18px);
+  font-weight: 500;
+  margin: 16px 0 0;
+}
+    .iteration-grid p { font-size: clamp(13px, .9vw, 16px); line-height: 1.55; margin: 9px 0 0; }
+    .visual-pair { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: var(--grid-gap); align-items: start; }
+    .print-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--grid-gap); margin-top: 30px; }
+    .print-grid .asset-slot { aspect-ratio: 3 / 4; }
+    .reflection { margin-top: clamp(75px, 8vw, 150px); }
+    .reflection .editorial-copy p {
+  max-width: 900px;
+  font-size: clamp(14px, 1.1vw, 18px);
+  line-height: 1.65;
+}
+    .map-label { white-space: normal; width: max-content; max-width: clamp(55px,12vw,175px); }
+    @media (max-width: 700px) {
+      .hero-image video { width: 100%; max-width: 100%; }
+      .left-copy, .right-copy, .left-visual, .right-visual { grid-column: 1 / -1; grid-row: auto; }
+      .right-copy { grid-row: 1; }
+      .iteration-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .visual-pair, .print-grid { grid-template-columns: 1fr; }
+      .map-label { font-size: 8px; max-width: 55px; }
+    }
+   @media (min-width: 701px) {
+  .editorial-copy.shadowbook-copy {
+    grid-column: 8/12 !important;
+    grid-row: 1;
+    align-self: start;
+  }
+}
+.curation-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 3.45fr) minmax(0, 5fr);
+  gap: var(--grid-gap);
+  align-items: start;
+}
+
+.curation-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 700px) {
+  .curation-pair {
+    grid-template-columns: 1fr;
+  }
+}
+.final-video {
+  width: 45%;
+  margin: 120px auto 100px;
+}
+
+.final-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+}
+
+@media (max-width: 700px) {
+  .final-video {
+    width: 90%;
+    margin-bottom: 60px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <section class="top-hero">
+    <header class="project-nav">
+      <a class="project-brand" href="../index.html">Kristy Seok</a>
+      <nav class="nav-right" aria-label="Main navigation">
+        <a href="../index.html#works">Works</a>
+        <a href="../index.html#info">Info</a>
+      </nav>
+    </header>
+
+    <div class="hero-image">
+      <video src="../051-1.mp4" poster="../051-cover.png" autoplay muted loop playsinline preload="auto" aria-label="LEFT (OUT) website animation"></video>
+    </div>
+    <!-- SCROLL ARROW -->
+
+    <a
+      href="#project-intro"
+      class="scroll-arrow"
+      aria-label="Scroll down"
+    >
+      <svg
+        width="26"
+        height="32"
+        viewBox="0 0 26 32"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M13 3V28M4 19L13 28L22 19"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </a>
+
+  </section>
+
+
+  <main>
+    <section class="project-intro page-padding" id="project-intro">
+      <img class="project-mark" src="../circle.png" alt="">
+      <h1 class="project-title">LEFT (OUT)</h1>
+      <div class="project-info">
+        <p class="project-category">Cross-media Publication / Editorial Design</p>
+        <p>2026, Website, Printed Matter,<br>various sizes.</p>
+        <p class="project-description">An archive of what we missed and what we assumed. <br>LEFT (OUT) invites readers to question how they interpret their own experiences with the book "Shadowbook".<br>
+          <a class="visit-link" href="https://kristyproject.github.io/leftout.com/#home" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="main-visual page-padding" aria-label="Website overview">
+      <img src="../052.png" alt="LEFT (OUT) website overview">
+    </section>
+
+    <section class="editorial-row page-padding">
+      <div class="editorial-copy right-copy center-copy shadowbook-copy">
+        <h2>From Shadowbook<br>to FOMO.</h2>
+        <p>While reading <em>Shadowbook</em>, I connected its discussions of connectivity, alienation and comparison to the emotion of Fear Of Missing Out. I wanted to reinterpret it through a website and give readers a space to relate its ideas to their own FOMO experiences.</p>
+      </div>
+     <figure class="project-figure left-visual">
+  <img src="../053.png" alt="Shadowbook" style="width: 80%; height: auto;" loading="lazy">
+
+  <figcaption style="margin-left: 25px;">
+  <em>Shadowbook</em> — the starting point of the project   /  Early poster sketch
+</figcaption>
+</figure>
+</section>
+
+   <section class="editorial-row page-padding shadowbook-section">
+      <div class="editorial-copy left-copy center-copy">
+        <h2>What did we see?<br>What did we assume?</h2>
+        <p>The key of this website is "Critical Mode". The archive encourages readers to reconsider the relationship between what happened and what they imagined in FOMO situations.</p>
+      </div>
+     <figure class="project-figure right-visual">
+  <img src="../054.png"
+       alt="Critical Mode"
+       style="width: 100%; height: auto;"
+       loading="lazy">
+</figure>
+    </section>
+
+    <section class="process-section page-padding">
+      <div class="editorial-copy">
+        <h2>Iterations.</h2>
+        <a class="visit-link" href="https://editor.p5js.org/kristy30806/full/GNooXUSHG" target="_blank" rel="noopener noreferrer">View All Iterations ↗</a>
+      </div>
+      <div class="iteration-grid">
+
+  <article>
+    <figure class="project-figure">
+      <img src="../055.png" alt="Iteration 1" loading="lazy">
+    </figure>
+    <h3>01. FOMO simulation</h3>
+    <p>A linear invitation and rejection experience revealed the limitations of predetermined choices.</p>
+  </article>
+
+  <article>
+    <figure class="project-figure">
+      <img src="../056.png" alt="Iteration 2" loading="lazy">
+    </figure>
+    <h3>02. The archive</h3>
+    <p>I moved away from the previous FOMO simulation and planned a website in the form of an archive of FOMO experiences.</p>
+  </article>
+
+  <article>
+    <figure class="project-figure">
+      <img src="../057.png" alt="Iteration 3" loading="lazy">
+    </figure>
+    <h3>03. Visual language</h3>
+    <p>Blurred colours and abstract images expressed the ambiguity of FOMO.</p>
+  </article>
+
+  <article>
+    <figure class="project-figure">
+      <img src="../058.png" alt="Iteration 4" loading="lazy">
+    </figure>
+    <h3>04. Second media-printed matters</h3>
+    <p>Feedback redirected the sound experiment towards flyers and stickers as a way to invite readers online.</p>
+  </article>
+
+  <article>
+    <figure class="project-figure">
+      <img src="../059.png" alt="Iteration 5" loading="lazy">
+    </figure>
+    <h3>05. Reader participation</h3>
+    <p>I designed and coded a form for anonymous story submissions.</p>
+  </article>
+
+  <article>
+    <figure class="project-figure">
+      <img src="../0510.png" alt="Iteration 6" loading="lazy">
+    </figure>
+    <h3>06. Editorial hierarchy</h3>
+    <p>I moved Shadowbook quotations into a dedicated section to make their role clearer.</p>
+  </article>
+
+  <article>
+    <figure class="project-figure">
+      <img src="../0511.png" alt="Iteration 7" loading="lazy">
+    </figure>
+    <h3>07. Curating real stories</h3>
+    <p>The first anonymous submission challenged my existing categories and ways of interpretation.</p>
+  </article>
+
+  <article>
+    <figure class="project-figure">
+      <img src="../0512.png" alt="Iteration 8" loading="lazy">
+    </figure>
+    <h3>08. Shadowbook Index</h3>
+    <p>I connected quotations and stories through a two-way navigation structure.</p>
+  </article>
+
+</div>
+    </section>
+
+    <section class="editorial-row page-padding">
+      <div class="editorial-copy right-copy center-copy">
+        <h2>Reading in<br>both directions.</h2>
+        <p>The Shadowbook Index allows readers to move between quotations from the original publication and personal FOMO stories. Changing the editorial position of a quotation taught me how information hierarchy can influence interpretation.</p>
+      </div>
+      <figure class="project-figure left-visual">
+  <img src="../0513.gif"
+       alt="Shadowbook Index navigation"
+       loading="lazy"
+       style="width: 100%; height: auto;">
+</figure>
+    </section>
+
+   <section class="editorial-row page-padding">
+
+  <div class="editorial-copy left-copy">
+    <h2>To the <br> street.</h2>
+
+    <p>
+      Posters, tear-off flyers and stickers brought the publication into physical spaces.
+      They became traces that people could take away, with QR codes connecting
+      the printed materials to the evolving online archive.
+    </p>
+  </div>
+
+  <div class="right-visual visual-pair">
+
+    <figure class="project-figure">
+      <img src="../0515.png"
+           alt="Tear-off flyer"
+           loading="lazy"
+           style="width: 100%; aspect-ratio: 3/4; object-fit: cover;">
+      <figcaption>Tear-off flyer</figcaption>
+    </figure>
+
+    <figure class="project-figure">
+      <img src="../0516.png"
+           alt="Stickers in public space"
+           loading="lazy"
+           style="width: 100%; aspect-ratio: 3/4; object-fit: cover;">
+      <figcaption>Stickers</figcaption>
+    </figure>
+
+  </div>
+
+</section>
+
+    <section class="editorial-row page-padding">
+      <div class="editorial-copy left-copy center-copy">
+        <h2>From submission<br>to curation.</h2>
+        <p>Readers can anonymously submit their own FOMO experiences through the website. I then curate and publish these submissions in the archive, preserving the original voices of contributors while providing new contexts for interpretation. The archive continues to grow through reader participation.</p>
+      </div>
+      <div class="right-visual curation-pair">
+
+  <figure class="project-figure">
+    <img src="../0517.png" alt="Anonymous submission form" loading="lazy">
+    <figcaption>Anonymous submission</figcaption>
+  </figure>
+
+  <figure class="project-figure">
+    <img src="../0518.png" alt="Curated FOMO story" loading="lazy">
+    <figcaption>Curated story</figcaption>
+  </figure>
+
+</div>
+    </section>
+
+<section class="final-video">
+  <iframe
+    src="https://www.youtube.com/embed/fFIxGdEgCvk"
+    title="LEFT (OUT) — Project Video"
+    loading="lazy"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+</section>
+
+    <section class="more">
+      <h2 class="more-heading">SEE MORE PROJECTS</h2>
+      <div class="project-map" aria-label="Explore other selected projects">
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+          <polyline class="route" points="0,90 90,126 250,198 420,249 580,129 740,219 910,75 1000,45"/>
+        </svg>
+        <a class="map-stop stop-1" href="unnormal-love.html">
+          <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback-circle"></span>
+          <span class="map-label">Unnormal Love</span>
+        </a>
+        <a class="map-stop stop-2" href="love-is-fragile.html">
+          <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback-circle"></span>
+          <span class="map-label">Love is fragile</span>
+        </a>
+        <a class="map-stop stop-3" href="love-repair-lab.html">
+          <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback-circle"></span>
+          <span class="map-label">Love Repair Lab</span>
+        </a>
+        <a class="map-stop stop-4" href="meet-and-grow.html">
+          <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback-circle"></span>
+          <span class="map-label">Meet &amp; Grow 2024</span>
+        </a>
+        <a class="map-stop stop-5" href="co-existence.html">
+          <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback-circle"></span>
+          <span class="map-label">Co-existence (Human &amp; AI)</span>
+        </a>
+        <a class="map-stop stop-6" href="left-out.html" aria-current="page">
+          <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback-circle"></span>
+          <span class="current-label">CURRENT!</span>
+          <span class="map-label">Left (OUT)</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const arrow = document.querySelector(".scroll-arrow");
+
+      if (arrow) {
+
+        function updateArrow() {
+          const shouldHide = window.scrollY > 50;
+
+          arrow.classList.toggle(
+            "is-hidden",
+            shouldHide
+          );
+
+          if (shouldHide) {
+            arrow.setAttribute("tabindex", "-1");
+          } else {
+            arrow.removeAttribute("tabindex");
+          }
+        }
+
+        window.addEventListener("scroll", updateArrow, {
+          passive: true
+        });
+
+        window.addEventListener("resize", updateArrow);
+
+        updateArrow();
+      }
+
+    });
+  </script>
+
+<script src="../cursor.js"></script>
+</body>
+</html>

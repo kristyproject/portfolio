@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Kristy Seok — Portfolio</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* DESKTOP WORKS LAYOUT */
+
+    @media (min-width: 651px) {
+  .works-gallery .works-row {
+    align-items: start;
+    column-gap: 2.1%;
+    margin-bottom: 2.1%;
+  }
+
+  .works-gallery .works-row:nth-child(1) {
+    grid-template-columns: minmax(0, 2.10fr) minmax(0, 1fr);
+  }
+
+  .works-gallery .works-row:nth-child(2) {
+    grid-template-columns: minmax(0, 0.532fr) minmax(0, 1fr);
+  }
+
+  .works-gallery .works-row:nth-child(3) {
+    grid-template-columns: minmax(0, 44.67fr) minmax(0, 55.33fr);
+    align-items: end;
+  }
+
+  .works-gallery .works-row .work-tile {
+    grid-column: span 1;
+    min-width: 0;
+  }
+
+  .works-gallery .work-01 {
+    aspect-ratio: 1.52;
+  }
+
+  .works-gallery .work-02 {
+    aspect-ratio: 0.82;
+  }
+
+  .works-gallery .work-03 {
+    aspect-ratio: 0.73;
+  }
+
+  .works-gallery .work-04 {
+    aspect-ratio: 1.57;
+  }
+
+  .works-gallery .work-05 {
+    aspect-ratio: 16 / 9;
+  }
+
+  .works-gallery .work-06 {
+    aspect-ratio: 16 / 9;
+    margin-top: -10.83%;
+  }
+}
+    
+
+    /* MOBILE WORKS LAYOUT */
+
+    @media (max-width: 650px) {
+
+      .works-gallery .works-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .works-gallery .works-row .work-tile {
+        grid-column: span 1;
+        aspect-ratio: 0.9;
+        margin-top: 0;
+      }
+
+    }
+    /* INFO LAYOUT ALIGNMENT */
+
+.info-panel .info-header-quote {
+  margin-bottom: clamp(25px, 2.5vw, 45px) !important;
+}
+
+.info-panel .info-row {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  text-align: left;
+}
+
+.info-panel .info-date,
+.info-panel .info-desc {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.info-panel .skill-row {
+  display: grid;
+  grid-template-columns: 15% minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: start;
+}
+  </style>
+
+  <link rel="preload" href="circle.png" as="image">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.3/p5.min.js" defer></script>
+  <script src="sketch.js" defer></script>
+  <script src="works-hover.js" defer></script>
+  <script src="cursor.js"></script>
+
+</head>
+
+<body>
+
+  <main class="hero" id="home">
+
+    <header class="navigation">
+      <nav>
+        <a href="#works" id="works-link">Works</a>
+        <a href="#info" id="info-link">Info</a>
+      </nav>
+    </header>
+
+    <div id="canvas-container">
+      <canvas id="early-graph" aria-hidden="true"></canvas>
+    </div>
+
+    <script>
+      (function () {
+        const canvas = document.getElementById("early-graph");
+        if (!canvas) return;
+
+        const ctx = canvas.getContext("2d");
+
+        const graphX = [
+          0.14,
+          0.23,
+          0.32,
+          0.50,
+          0.68,
+          0.86
+        ];
+
+        const shape = [
+          0.34,
+          0.48,
+          0.73,
+          0.46,
+          0.84,
+          0.36
+        ];
+
+        const NODE_SIZE = 51;
+        const image = new Image();
+
+        let imageReady = false;
+
+        image.onload = function () {
+          imageReady = true;
+          renderEarlyGraph();
+        };
+
+        image.src = "circle.png";
+
+        function renderEarlyGraph() {
+          if (!canvas.isConnected) return;
+
+          const width = window.innerWidth;
+          const height = document.getElementById("home").clientHeight;
+          const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+          canvas.width = Math.round(width * ratio);
+          canvas.height = Math.round(height * ratio);
+
+          ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+          ctx.clearRect(0, 0, width, height);
+
+          const nodes = shape.map(function (y, i) {
+            return {
+              x: width * graphX[i],
+              y: height * y
+            };
+          });
+
+          const clamp = (value, min, max) =>
+            Math.max(min, Math.min(max, value));
+
+          const startY =
+            nodes[0].y +
+            (nodes[2].y - nodes[0].y) * -0.28;
+
+          const endY =
+            nodes[nodes.length - 2].y +
+            (
+              nodes[nodes.length - 1].y -
+              nodes[nodes.length - 2].y
+            ) * 1.18;
+
+          const points = [
+            { x: 0, y: clamp(startY, 60, height - 60) },
+            ...nodes,
+            { x: width, y: clamp(endY, 60, height - 60) }
+          ];
+
+          ctx.fillStyle = "#f02a9b";
+
+          for (let i = 0; i < points.length - 1; i++) {
+            const a = points[i];
+            const b = points[i + 1];
+
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+
+            const length = Math.hypot(dx, dy);
+
+            const steps = Math.min(
+              500,
+              Math.max(1, Math.floor(length / 12))
+            );
+
+            for (let j = 0; j <= steps; j++) {
+              const t = j / steps;
+
+              ctx.beginPath();
+
+              ctx.arc(
+                a.x + dx * t,
+                a.y + dy * t,
+                2,
+                0,
+                Math.PI * 2
+              );
+
+              ctx.fill();
+            }
+          }
+
+          nodes.forEach(function (node) {
+            if (imageReady && image.naturalWidth > 0) {
+
+              ctx.drawImage(
+                image,
+                node.x - NODE_SIZE / 2,
+                node.y - NODE_SIZE / 2,
+                NODE_SIZE,
+                NODE_SIZE
+              );
+
+            } else {
+
+              ctx.fillStyle = "#f02a9b";
+              ctx.beginPath();
+
+              ctx.arc(
+                node.x,
+                node.y,
+                NODE_SIZE / 2,
+                0,
+                Math.PI * 2
+              );
+
+              ctx.fill();
+            }
+          });
+        }
+
+        renderEarlyGraph();
+
+        window.addEventListener("resize", renderEarlyGraph);
+
+        window.removeEarlyGraph = function () {
+          window.removeEventListener("resize", renderEarlyGraph);
+          canvas.remove();
+        };
+
+      })();
+    </script>
+
+    <section class="introduction">
+
+      <p class="intro-main" id="intro-main">
+        Hello, I am <span class="designer-name">Kristy Seok</span>
+        who is a graphic designer
+        inspired by
+        <span id="inspiration-keywords">philosophy and primal emotions such as love, boredom, and anxiety.</span>
+      </p>
+
+      <p class="intro-secondary">
+        Translating intangible subjects into tangible &amp; minimalistic forms.
+      </p>
+
+      <div class="intro-links">
+
+        <a
+          href="#"
+          id="email-link"
+          data-email="kristy010428@gmail.com"
+        >Email</a>
+
+        <a
+          href="https://www.instagram.com/studio_kristyseok/"
+          id="instagram-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Instagram</a>
+
+      </div>
+
+    </section>
+
+    <div id="node-label" aria-hidden="true"></div>
+
+  </main>
+
+  <!-- ========================================
+       WORKS SECTION
+  ========================================= -->
+
+  <section class="works-panel" id="works-panel" aria-label="Selected works">
+
+    <div class="works-header" id="works">
+
+      <a class="works-brand" href="#home" id="works-home-link">
+        Kristy Seok
+      </a>
+
+      <nav class="works-nav" aria-label="Works navigation">
+        <a href="#works" id="works-active-link">Works</a>
+        <a href="#info" id="works-info-link">Info</a>
+      </nav>
+
+    </div>
+
+    <div class="works-gallery">
+
+      <!-- ROW 01 -->
+
+      <!-- ROW 01 -->
+
+<div class="works-row">
+
+  <a
+    class="work-tile work-01"
+    href="projects/unnormal-love.html"
+    aria-label="01 Unnormal Love — view project"
+  >
+    <video loop muted playsinline preload="none"
+      poster="01-cover.png">
+      <source src="01.mp4" type="video/mp4">
+    </video>
+
+    <span class="work-placeholder" aria-hidden="true">01</span>
+  </a>
+
+  <a
+    class="work-tile work-02"
+    href="projects/love-is-fragile.html"
+    aria-label="02 Love is fragile — view project"
+  >
+    <video loop muted playsinline preload="none"
+      poster="011-cover.png">
+      <source src="011.mp4" type="video/mp4">
+    </video>
+
+    <span class="work-placeholder" aria-hidden="true">02</span>
+  </a>
+
+</div>
+
+<!-- ROW 02 -->
+
+<div class="works-row">
+
+  <a
+    class="work-tile work-03"
+    href="projects/love-repair-lab.html"
+    aria-label="03 Love Repair Lab — view project"
+  >
+    <video loop muted playsinline preload="none"
+      poster="021-cover.png">
+      <source src="021.mp4" type="video/mp4">
+    </video>
+
+    <span class="work-placeholder" aria-hidden="true">03</span>
+  </a>
+
+  <a
+    class="work-tile work-04"
+    href="projects/meet-and-grow.html"
+    aria-label="04 Meet &amp; Grow — view project"
+  >
+    <video loop muted playsinline preload="none"
+      poster="031-cover.png">
+      <source src="031.mp4" type="video/mp4">
+    </video>
+
+    <span class="work-placeholder" aria-hidden="true">04</span>
+  </a>
+
+</div>
+
+<!-- ROW 03 -->
+
+<div class="works-row works-row-last">
+
+  <a
+    class="work-tile work-05"
+    href="projects/co-existence.html"
+    aria-label="05 Co-existence (Human &amp; AI) — view project"
+  >
+    <video loop muted playsinline preload="none"
+      poster="041-cover.png">
+      <source src="041.mp4" type="video/mp4">
+    </video>
+
+    <span class="work-placeholder" aria-hidden="true">05</span>
+  </a>
+
+  <a
+    class="work-tile work-06"
+    href="projects/left-out.html"
+    aria-label="06 Left Out — view project"
+  >
+    <video loop muted playsinline preload="none"
+      poster="051-cover.png">
+      <source src="051.mp4" type="video/mp4">
+    </video>
+
+    <span class="work-placeholder" aria-hidden="true">06</span>
+  </a>
+
+
+          <span class="work-placeholder" aria-hidden="true">06</span>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ========================================
+       INFO PANEL
+  ========================================= -->
+
+  <aside class="info-panel" id="info-panel" aria-hidden="true">
+
+    <button class="close-info" id="close-info" aria-label="Close info">
+      CLOSE
+    </button>
+
+    <div class="panel-container">
+
+      <div class="info-header-quote" style="margin-bottom: clamp(25px, 5vw, 90px);">
+  <p>
+    <span style="color: #f02a9b;">Kristy Seok</span>
+    is a graphic designer studying in Willem de Kooning Academy (WdKA) in Rotterdam, Netherlands. She is interested in editorial design, research-based projects, and making visual identities.
+  </p>
+</div>
+
+      <div class="info-grid-4col">
+
+       <div class="info-column">
+
+  <span class="info-category">Education</span>
+
+  <div class="info-row">
+    <span class="info-date">SEP 2024-PRESENT</span>
+
+    <div class="info-desc">
+      <strong>Bachelor of Graphic Design</strong><br>
+      Willem de Kooning Academy, Netherlands
+    </div>
+  </div>
+
+  <div class="info-row">
+    <span class="info-date">JAN 2027-MAY 2027</span>
+
+    <div class="info-desc">
+      <strong>Exchange Student, Communication Design</strong><br>
+      Pratt Institute, USA
+    </div>
+  </div>
+
+  <div class="info-row">
+    <span class="info-date">MAR 2020-DEC 2021</span>
+
+    <div class="info-desc">
+      <strong>Studies in Visual Communication Design</strong><br>
+      Kaywon Art University, South Korea (2 years completed)
+    </div>
+  </div>
+
+
+        </div>
+
+        <div class="info-column">
+
+          <span class="info-category">Experience</span>
+
+          <div class="info-row">
+            <span class="info-date">OCT 2026</span>
+
+            <div class="info-desc">
+              <strong>BYOB Bookfair participate</strong><br>
+              Amsterdam, Netherlands
+            </div>
+          </div>
+
+          <div class="info-row">
+            <span class="info-date">SEP 2024-PRESENT</span>
+
+            <div class="info-desc">
+              <strong>Freelancing</strong><br>
+              Online, Netherlands, South Korea
+            </div>
+          </div>
+
+          <div class="info-row">
+            <span class="info-date">SEP 2023-JUN 2024</span>
+
+            <div class="info-desc">
+              <strong>Student Association Designer</strong><br>
+              CSA Rotterdam, Netherlands
+            </div>
+          </div>
+
+          <div class="info-row">
+            <span class="info-date">OCT 2023-FEB 2024</span>
+
+            <div class="info-desc">
+              <strong>Branding Internship</strong><br>
+              CJ ENM Advertising Team, South Korea
+            </div>
+          </div>
+
+          <div class="info-row">
+            <span class="info-date">APR 2022-FEB 2023</span>
+
+            <div class="info-desc">
+              <strong>Founder, Character Stationery Business</strong><br>
+              @cotten._.colli, South Korea
+            </div>
+          </div>
+
+          <div class="info-row">
+            <span class="info-date">JUL 2021</span>
+
+            <div class="info-desc">
+              <strong>Summer Program: Creative Art &amp; Design</strong><br>
+              School of Visual Arts, USA
+            </div>
+          </div>
+
+        </div>
+
+        <div class="info-column">
+
+          <span class="info-category">Skills</span>
+
+          <div class="skill-row" style="margin-bottom:10px;">
+            <span class="skill-type">(HARD)</span>
+
+            <span>
+              Adobe Photoshop, Illustrator, InDesign, p5.js
+            </span>
+          </div>
+
+          <div class="skill-row" style="margin-bottom:30px;">
+            <span class="skill-type">(SOFT)</span>
+
+            <span>
+              Logos &amp; branding, publishing and printing, grid-based layout editorial design, Research
+            </span>
+          </div>
+
+          <span class="info-category">Interest</span>
+
+          <p style="font-size:0.85rem;line-height:1.5;color:#ffffff;margin-top:10px;">
+            Jazz music / Meditation / Yoga / Philosophy / Running / Exhibitions / Film camera
+          </p>
+
+        </div>
+
+        <div class="info-column info-image-wrapper">
+
+          <div class="info-image-column" id="profile-image-container">
+
+            <img
+              src="IMG_4912 2.jpg"
+              alt="Profile"
+              class="profile-photo"
+            >
+
+          </div>
+
+          <div class="info-contact-footer">
+
+            <span class="info-category">Contact</span>
+
+            <p>
+              kristy010428@gmail.com<br>
+              @studio_kristyseok
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+</body>
+</html>

@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Co-existence (Human &amp; AI) — Kristy Seok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink: #f02a9b;
+      --lime: #d8f02a;
+      --black: #080808;
+      --page-margin: clamp(18px, 3.2vw, 52px);
+      --grid-gap: clamp(12px, 2.4vw, 36px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--black);
+      font-family: 'Inter', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .page-padding { padding-inline: var(--page-margin); }
+
+    /* HERO */
+
+    .top-hero {
+      background: var(--black);
+      color: #fff;
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .project-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 27px var(--page-margin);
+      font-size: clamp(13px, 1.1vw, 19px);
+      letter-spacing: -.025em;
+      font-weight: 400;
+      line-height: normal;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 3;
+    }
+
+    .project-nav a { transition: color .2s ease; }
+    .project-nav a:hover { color: var(--pink); }
+    .project-nav .project-brand { color: var(--pink); font-style: italic; }
+    .project-nav .project-brand:hover { color: #fff; }
+    .nav-right { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 46px); }
+
+    .hero-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px var(--page-margin) 65px;
+      flex: 1;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .hero-image img {
+      width: min(75%, 1050px);
+      max-width: 100%;
+      height: 100%;
+      max-height: 730px;
+      object-fit: contain;
+      object-position: center;
+      flex-shrink: 1;
+    }
+
+    .scroll-arrow {
+      position: absolute;
+
+      bottom: 24px;
+      bottom: max(24px, env(safe-area-inset-bottom));
+
+      left: 50%;
+      z-index: 10;
+
+      width: 44px;
+      height: 44px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      color: var(--pink);
+      transform: translateX(-50%);
+
+      cursor: pointer;
+
+      transition:
+        color 0.2s ease,
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+    }
+
+    .scroll-arrow svg {
+      width: 24px;
+      height: 30px;
+
+      animation: arrow-float 1.8s ease-in-out infinite;
+    }
+
+    .scroll-arrow:hover {
+      color: #ffffff;
+    }
+
+    .scroll-arrow.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes arrow-float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(6px);
+      }
+    }
+
+    /* INTRO — same three-column structure as Unnormal Love */
+
+    .project-intro {
+      padding-top: clamp(45px, 5.85vw, 125px);
+    }
+
+    .project-mark {
+      display: block;
+      width: clamp(35px, 2.85vw, 60px);
+      height: auto;
+      margin-bottom: clamp(30px, 2.8vw, 60px);
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: clamp(65px, 7.5vw, 155px);
+      font-weight: 500;
+      letter-spacing: -.09em;
+      line-height: .96;
+    }
+
+    .project-title span { display: block; }
+
+    .project-info {
+      display: grid;
+      grid-template-columns: 34% 25.6% 1fr;
+      align-items: start;
+      margin-top: clamp(44px, 5.15vw, 110px);
+      font-size: clamp(14px, 1.10vw, 22px);
+      line-height: 1.65;
+      letter-spacing: -.025em;
+    }
+
+    .project-info p {
+      margin: 0;
+      padding-right: clamp(10px, 2vw, 35px);
+    }
+
+    .project-category { color: var(--pink); }
+
+    .project-description a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .main-visual {
+      margin-top: clamp(45px, 5vw, 100px);
+    }
+
+    .main-visual img {
+      width: 100%;
+      height: auto;
+    }
+
+    /* EDITORIAL SECTIONS */
+
+    .editorial-row {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: var(--grid-gap);
+      margin-top: clamp(75px, 8vw, 150px);
+      align-items: start;
+    }
+
+    .editorial-copy {
+      min-width: 0;
+    }
+
+    .editorial-copy h2 {
+      margin: 0;
+      font-size: clamp(30px, 3.4vw, 60px);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: 1.05;
+    }
+
+    .editorial-copy p {
+      max-width: 460px;
+      margin: 24px 0 0;
+      font-size: clamp(14px, 1.1vw, 18px);
+      line-height: 1.65;
+      letter-spacing: -.025em;
+    }
+
+    .key-elements .editorial-copy {
+      grid-column: 1 / span 4;
+    }
+
+    .key-elements-strip {
+      grid-column: 5 / -1;
+      min-width: 0;
+      overflow-x: auto;
+      background: #e5e5e5;
+      padding: clamp(12px, 1.6vw, 28px);
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: clamp(8px, 1.2vw, 20px);
+      align-items: end;
+    }
+
+    .key-elements-strip figure {
+      margin: 0;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .key-elements-strip figcaption {
+      margin-top: 12px;
+      font-size: clamp(12px, 1vw, 18px);
+      line-height: 1.3;
+      font-weight: 400;
+    }
+
+    .key-elements-strip img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .event-visual {
+      grid-column: 1 / span 6;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .event-visual img {
+      width: 100%;
+      height: auto;
+    }
+
+    .event-overview .editorial-copy {
+      grid-column: 8 / -1;
+    }
+
+    /* EVENT PHOTOGRAPHS */
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(8px, 1.2vw, 20px);
+      margin-top: clamp(55px, 6vw, 110px);
+    }
+
+    .photo-heading {
+      grid-column: 1 / -1;
+      margin-bottom: clamp(8px, 1vw, 18px);
+    }
+
+    .photo {
+      aspect-ratio: 3 / 4;
+      min-width: 0;
+      overflow: hidden;
+      background: #e8e8e8;
+      margin: 0;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+
+    /* MORE PROJECTS */
+
+    .more {
+      margin-top: clamp(75px, 9vw, 150px);
+      padding-bottom: 65px;
+    }
+
+    .more-heading {
+      text-align: center;
+      font-size: clamp(13px, 1.15vw, 18px);
+      font-weight: 500;
+      margin: 0 0 38px;
+    }
+
+    .project-map {
+      position: relative;
+      height: clamp(230px, 26vw, 380px);
+      overflow: hidden;
+    }
+
+    .project-map svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .route {
+      fill: none;
+      stroke: var(--pink);
+      stroke-width: 2;
+      stroke-dasharray: 1 11;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .map-stop {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: clamp(25px, 3vw, 46px);
+      height: clamp(25px, 3vw, 46px);
+    }
+
+    .map-stop img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .fallback-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #ff743d;
+      border: 5px solid var(--lime);
+      outline: 2px solid var(--pink);
+      display: none;
+    }
+
+    .map-label {
+      position: absolute;
+      top: calc(100% + 7px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--lime);
+      padding: 3px 5px;
+      white-space: nowrap;
+      text-align: center;
+      font-size: clamp(8px, .8vw, 13px);
+    }
+
+    .map-stop:hover .map-label,
+    .map-stop:focus-visible .map-label {
+      background: var(--pink);
+      color: #fff;
+    }
+
+    .current-label {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(10px, 1vw, 16px);
+    }
+
+    .map-stop img {
+      transition: filter 0.25s ease;
+    }
+
+    .map-stop[aria-current="page"] img,
+    .map-stop:hover img,
+    .map-stop:focus-visible img {
+      filter:
+        drop-shadow(0 0 5px rgba(240, 42, 155, 0.9))
+        drop-shadow(0 0 12px rgba(240, 42, 155, 0.6));
+    }
+
+    .map-stop[aria-current="page"] .fallback-circle,
+    .map-stop:hover .fallback-circle,
+    .map-stop:focus-visible .fallback-circle {
+      box-shadow: 0 0 5px rgba(240, 42, 155, 0.9),
+                  0 0 12px rgba(240, 42, 155, 0.6);
+    }
+
+    .stop-1 { left: 9%; top: 42%; }
+    .stop-2 { left: 25%; top: 66%; }
+    .stop-3 { left: 42%; top: 83%; }
+    .stop-4 { left: 58%; top: 43%; }
+    .stop-5 { left: 74%; top: 73%; }
+    .stop-6 { left: 91%; top: 25%; }
+
+    @media (max-height: 700px) {
+
+      .hero-image {
+        padding-top: 8px;
+        padding-bottom: 60px;
+      }
+
+      .scroll-arrow {
+        bottom: 16px;
+      }
+    }
+
+    @media (max-height: 450px) {
+
+      .project-nav {
+        padding-top: 12px;
+        padding-bottom: 12px;
+      }
+
+      .hero-image {
+        padding-top: 0;
+        padding-bottom: 44px;
+      }
+
+      .scroll-arrow {
+        bottom: 4px;
+        width: 36px;
+        height: 36px;
+      }
+
+      .scroll-arrow svg {
+        width: 18px;
+        height: 23px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .project-nav { padding-block: 18px; }
+
+      .hero-image {
+        padding-bottom: 60px;
+      }
+
+      .hero-image img {
+        max-width: 83%;
+        max-height: 100%;
+      }
+
+      .scroll-arrow svg { width: 19px; height: 24px; }
+      .project-title { font-size: clamp(52px, 11vw, 85px); }
+      .project-info {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px 12px;
+        font-size: 13px;
+      }
+      .project-description { grid-column: 1 / -1; }
+      .editorial-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 55px;
+      }
+
+      .key-elements .editorial-copy,
+      .key-elements-strip,
+      .event-visual,
+      .event-overview .editorial-copy {
+        grid-column: 1 / -1;
+      }
+
+      .editorial-copy h2 {
+        font-size: clamp(28px, 7vw, 42px);
+      }
+
+      .editorial-copy p {
+        font-size: 13px;
+        margin-top: 18px;
+      }
+
+      .key-elements-strip {
+        grid-template-columns: repeat(6, minmax(112px, 1fr));
+      }
+
+      .photos {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 40px;
+      }
+
+      .photo { aspect-ratio: 3 / 4; }
+      .map-label { white-space: normal; width: max-content; max-width: 66px; }
+    }
+
+    @media (max-width: 450px) {
+      .project-nav { font-size: 12px; }
+      .project-info { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scroll-arrow svg { animation: none; }
+    }
+  
+
+    /* CO-EXISTENCE */
+    .hero-image img { display: block; width: min(80%, 1120px); height: 100%; max-height: 730px; max-width: 100%; object-fit: contain; }
+    .visit-link { display:inline-block; margin-top:18px; color:var(--pink); text-decoration:underline; text-underline-offset:4px; }
+    .visit-link:hover { color:var(--black); }
+    .film-frame { aspect-ratio:16/9; width:100%; background:#080808; }
+    .film-frame iframe { width:100%; height:100%; display:block; border:0; }
+    .research .editorial-copy,
+.sketches .editorial-copy {
+  grid-column: 1 / span 4;
+}
+
+.research-content,
+.sketch-grid {
+  grid-column: 5 / -1;
+  min-width: 0;
+}
+
+.references .editorial-copy {
+  grid-column: 9 / -1;
+  grid-row: 1;
+}
+
+.reference-content {
+  grid-column: 1 / span 8;
+  grid-row: 1;
+  min-width: 0;
+}
+  .still-grid {
+  grid-column: 1 / -1;
+  width: 95%;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.still-grid figure {
+  margin: 0;
+}
+
+.still-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+    .research-content { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--grid-gap); }
+    .research-content h3 { font-size:clamp(17px,1.35vw,23px); font-weight:600; margin:0 0 15px; }
+    .research-content p, .reference-content p { font-size:clamp(14px,1.1vw,18px); line-height:1.65; margin:0; }
+   .reference-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.4vw, 24px);
+    }
+
+    .sketch-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    }
+    .reference-grid figure, .sketch-grid figure { margin:0; min-width:0; }
+    .reference-grid img { width:100%; aspect-ratio:3/2; object-fit:contain; background:#f3f3f3; }
+    .reference-grid { row-gap:clamp(28px,3vw,52px); }
+    .reference-grid .text-reference img { background:#fff; object-fit:contain; object-position:center; }
+   
+    .sketch-grid img {
+  width: 80%;
+  height: auto;
+  margin: 0 auto;
+}
+    .reference-content .reading { margin-top:24px; }
+    figcaption { margin-top:10px; font-size:clamp(11px,.95vw,15px); line-height:1.5; }
+    .map-label { white-space:normal; width:max-content; max-width:clamp(65px,12vw,175px); }
+
+    .language-visual { grid-column:1 / span 6; margin:0; min-width:0; }
+    .language-visual img { width:100%; height:auto; }
+    .language .editorial-copy { grid-column:8 / -1; }
+    .collaboration .editorial-copy { grid-column:1 / span 4; }
+    .collaboration-grid {
+  grid-column: 5 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 24px);
+  min-width: 0;
+  align-self: center;
+}
+    .collaboration-grid figure { margin:0; min-width:0; }
+    .collaboration-grid img { width:100%; height:auto; }
+    .reference-grid figcaption .insight { display:block; margin-top:5px; }
+    @media (max-width:700px) {
+      .hero-image img { width:100%; max-width:100%; }
+      .reference-grid {
+  grid-template-columns: 1fr;
+}
+
+.research .editorial-copy,
+.references .editorial-copy,
+.sketches .editorial-copy,
+.research-content,
+.reference-content,
+.sketch-grid,
+.still-grid {
+  grid-column: 1 / -1;
+  grid-row: auto;
+}
+      .research-content { grid-template-columns:1fr; }
+      .still-grid { grid-template-columns:1fr; }
+      .map-label { font-size:8px; max-width:55px; }
+      .language .editorial-copy, .language-visual,
+      .collaboration .editorial-copy, .collaboration-grid { grid-column:1 / -1; }
+      .collaboration-grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="top-hero">
+    <header class="project-nav">
+      <a class="project-brand" href="../index.html">Kristy Seok</a>
+      <nav class="nav-right" aria-label="Main navigation">
+        <a href="../index.html#works">Works</a>
+        <a href="../index.html#info">Info</a>
+      </nav>
+    </header>
+
+    <div class="hero-image">
+  <img
+    src="../051-1.gif"
+    alt="Co-existence (Human &amp; AI) cover"
+    fetchpriority="high"
+  >
+</div>
+    <!-- SCROLL ARROW -->
+
+    <a
+      href="#project-intro"
+      class="scroll-arrow"
+      aria-label="Scroll down"
+    >
+      <svg
+        width="26"
+        height="32"
+        viewBox="0 0 26 32"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M13 3V28M4 19L13 28L22 19"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </a>
+
+  </section>
+
+  <main>
+    <section class="project-intro page-padding" id="project-intro">
+      <img class="project-mark" src="../circle.png" alt="">
+      <h1 class="project-title"><span>Co-existence</span><span>(Human &amp; AI)</span></h1>
+      <div class="project-info">
+        <p class="project-category">Visual Essay / Research</p>
+        <p>2025, digital, Single-channel video,<br>5 min 20 sec.</p>
+        <p class="project-description">How do we embrace uncertainty and remain authentic in the digital age? I created a new language that grows like a living organism. Now that AI speaks this language, how will humanity respond?</p>
+      </div>
+    </section>
+
+    <section class="main-visual page-padding" aria-label="Co-existence film">
+      <div class="film-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/tddzGzsK5D4" title="Co-existence (Human &amp; AI) — visual essay" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <a class="visit-link" href="https://youtu.be/tddzGzsK5D4?si=CqyTMYdud5hWAOzi" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+    </section>
+
+    <section class="editorial-row research page-padding">
+      <div class="editorial-copy">
+        <h2>Embracing<br>uncertainty.</h2>
+        <p>To find a way for human & AI to co-exist, I first set up a research & design question.</p>
+      </div>
+      <div class="research-content">
+        <div><h3>Research Question</h3><p>What method does the makers of &lt;The grown chair&gt; use to coexist with nature and human, and how can we reintroduce this way of co-existence to human and AI with the theme of ‘cloudy thinking’ which James Bridle talks in "New dark Age", in an age where technology seeks to eliminate the authenticity of human?</p></div>
+        <div><h3>Design Question</h3><p>How can I create a new language that embodies cloudy thinking, and use video to communicate the co-existence of language, AI, humanity and ambiguity?</p></div>
+      </div>
+    </section>
+
+    <section class="editorial-row references page-padding">
+      <div class="editorial-copy"><h2>Theoretical &amp;<br>Artistic References</h2>
+    <p>These references challenged the idea that everything needs to be understood, or made predictable.</p></div>
+      <div class="reference-content">
+        <div class="reference-grid">
+          <figure class="text-reference">
+            <img src="../042.png" alt="Excerpt on the nature of space and time from The Power of Now" loading="lazy">
+            <figcaption>Eckhart Tolle, <em>The Power of Now</em>, 1999, pp. 134–136.</figcaption>
+          </figure>
+          <figure class="text-reference">
+            <img src="../043.png" alt="Excerpt on cloudy thinking from New Dark Age" loading="lazy">
+            <figcaption>James Bridle, <em>New Dark Age: Technology and the End of the Future</em>, 2018, pp. 8–11.</figcaption>
+          </figure>
+          <figure><img src="../044.png" alt="Trees growing into a chair" loading="lazy"><figcaption>Full Grown, <em>The Grown Chair</em>, 2012–2016.</figcaption></figure>
+          <figure><img src="../045.png" alt="Machine Hallucination installation" loading="lazy"><figcaption>Refik Anadol, <em>Machine Hallucination</em>, 2019.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-row sketches page-padding">
+      <div class="editorial-copy">
+        <h2>Sketches of<br>the visual essay</h2>
+      </div>
+      <div class="sketch-grid">
+        <figure><img src="../046.png" alt="Cloudy thinking contrasted with computational thinking" loading="lazy"></figure>
+
+      </div>
+    </section>
+
+    <section class="editorial-row language page-padding">
+      <figure class="language-visual">
+        <img src="../047.png" alt="The invented language developed during the visual essay" loading="lazy">
+      </figure>
+      <div class="editorial-copy">
+        <h2>A language without<br>fixed meaning.</h2>
+        <p>Instead of creating a language with fixed meanings, I experimented with a language that grows and transforms like a living organism. Through this process, I explored whether ambiguity and unpredictability could become meaningful qualities in our relationship with technology.</p>
+      </div>
+    </section>
+
+    <section class="editorial-row collaboration page-padding">
+      <div class="editorial-copy">
+        <h2>AI as a<br>collaborator.</h2>
+        <p>Rather than using AI to generate definitive answers, I collaborated with ChatGPT and Gemini to introduce uncertainty into the creation of a new language.</p>
+        <p>I noticed that Gemini tended to produce more dreamlike responses. This became part of my exploration of how AI can engage with ambiguity rather than eliminate it.</p>
+      </div>
+      <div class="collaboration-grid">
+        <figure><img src="../048.png" alt="Prompt for creating a language" loading="lazy"></figure>
+        <figure><img src="../049.png" alt="AI language development" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <section class="editorial-row stills page-padding">
+      <div class="still-grid">
+    <figure>
+        <img src="../0410.png" alt="Visual Essay Stills">
+        </figure>
+    </div>
+    </section>
+
+    <section class="more">
+      <h2 class="more-heading">SEE MORE PROJECTS</h2>
+      <div class="project-map" aria-label="Explore other selected projects">
+        <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+          <polyline class="route" points="0,90 90,126 250,198 420,249 580,129 740,219 910,75 1000,45"/>
+        </svg>
+        <a class="map-stop stop-1" href="unnormal-love.html">
+          <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback-circle"></span>
+          <span class="map-label">Unnormal Love</span>
+        </a>
+        <a class="map-stop stop-2" href="love-is-fragile.html">
+          <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback-circle"></span>
+          <span class="map-label">Love is fragile</span>
+        </a>
+        <a class="map-stop stop-3" href="love-repair-lab.html">
+          <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback-circle"></span>
+          <span class="map-label">Love Repair Lab</span>
+        </a>
+        <a class="map-stop stop-4" href="meet-and-grow.html">
+          <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback-circle"></span>
+          <span class="map-label">Meet &amp; Grow 2024</span>
+        </a>
+        <a class="map-stop stop-5" href="co-existence.html" aria-current="page">
+          <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback-circle"></span>
+          <span class="current-label">CURRENT!</span>
+          <span class="map-label">Co-existence (Human &amp; AI)</span>
+        </a>
+        <a class="map-stop stop-6" href="left-out.html">
+          <img src="../circle.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <span class="fallback-circle"></span>
+          <span class="map-label">Left (OUT)</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const arrow = document.querySelector(".scroll-arrow");
+
+      if (arrow) {
+
+        function updateArrow() {
+          const shouldHide = window.scrollY > 50;
+
+          arrow.classList.toggle(
+            "is-hidden",
+            shouldHide
+          );
+
+          if (shouldHide) {
+            arrow.setAttribute("tabindex", "-1");
+          } else {
+            arrow.removeAttribute("tabindex");
+          }
+        }
+
+        window.addEventListener("scroll", updateArrow, {
+          passive: true
+        });
+
+        window.addEventListener("resize", updateArrow);
+
+        updateArrow();
+      }
+
+    });
+  </script>
+
+<script src="../cursor.js"></script>
+</body>
+</html>
